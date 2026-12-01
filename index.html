@@ -773,12 +773,14 @@ kbd{
 .tl-trigger-main{
   display:flex;
   width:100%;
+  flex:1;
+  min-width:0;
   align-items:flex-start;
   justify-content:space-between;
   gap:12px;
 }
 
-.tl-trigger-left{display:flex;align-items:flex-start;gap:12px}
+.tl-trigger-left{display:flex;align-items:flex-start;gap:12px;min-width:0}
 
 .tl-logo{
   width:40px;height:40px;flex-shrink:0;
@@ -790,7 +792,7 @@ kbd{
   color:var(--muted-foreground);
 }
 
-.tl-info{display:flex;flex-direction:column;gap:4px}
+.tl-info{display:flex;flex-direction:column;gap:4px;min-width:0}
 
 .tl-name-row{display:flex;align-items:center;gap:8px}
 
@@ -1091,6 +1093,9 @@ main{flex:1;display:flex;flex-direction:column}
 
 /* Education: stack date under the name on phones so the title is not squeezed */
 @media(max-width:640px){
+  .tl-trigger-main{flex-direction:column;gap:4px}
+  .tl-trigger-left{width:100%}
+  .tl-date{align-self:flex-start;margin-left:52px;white-space:normal}
   .edu-item{flex-direction:column;gap:6px}
   .edu-left{width:100%}
   .edu-date{margin-left:52px}
