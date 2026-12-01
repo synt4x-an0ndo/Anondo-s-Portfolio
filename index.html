@@ -432,30 +432,7 @@ nav{display:flex;align-items:center;gap:2px;flex-shrink:0}
 }
 
 /* ── HERO ── */
-.hero-section .section-inner{padding:0}
-
-.hero-body{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  padding:8px;
-}
-@media(min-width:768px){
-  .hero-body{flex-direction:row}
-}
-
-.hero-avatar{
-  position:relative;
-  width:232px;
-  height:112px;
-  flex-shrink:0;
-  align-self:flex-start;
-  display:flex;
-  gap:8px;
-}
-@media(min-width:768px){
-  .hero-avatar{width:264px;height:128px;margin-top:10px}
-}
+.hero-section .section-inner{padding:16px 0}
 
 .hero-avatar-img{
   width:100%;
@@ -470,7 +447,8 @@ nav{display:flex;align-items:center;gap:2px;flex-shrink:0}
   width:112px;height:112px;
   flex:0 0 auto;
   display:flex;align-items:center;justify-content:center;
-  border-radius:6px;
+  overflow:hidden;
+  border-radius:8px;
   border:1px solid var(--border);
   background:linear-gradient(135deg,#1c1c1c,#222);
   font-family:'JetBrains Mono',monospace;
@@ -479,14 +457,67 @@ nav{display:flex;align-items:center;gap:2px;flex-shrink:0}
   color:var(--muted-foreground);
   letter-spacing:-.04em;
 }
+.hero-body{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012) 58%,transparent);
+}
+.hero-top{
+  display:grid;
+  grid-template-columns:88px minmax(0,1fr);
+  align-items:start;
+  gap:12px 14px;
+}
+.hero-copy{display:contents}
+.hero-heading{grid-column:2;grid-row:1;align-self:center;min-width:0}
+.hero-avatar-placeholder img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.hero-avatar-placeholder{
+  width:88px;
+  height:88px;
+  box-shadow:0 6px 20px rgba(0,0,0,.28);
+}
+.hero-subtitle,
+.hero-affiliations{grid-column:1 / -1}
 @media(min-width:768px){
-  .hero-avatar-placeholder{width:128px;height:128px}
+  .hero-body{
+    display:grid;
+    grid-template-columns:144px minmax(0,1fr);
+    gap:14px 24px;
+    padding:24px;
+  }
+  .hero-top{
+    grid-column:1 / -1;
+    display:flex;
+    align-items:flex-start;
+    gap:24px;
+  }
+  .hero-avatar-placeholder{
+    flex:0 0 144px;
+    width:144px;
+    height:144px;
+  }
+  .hero-copy{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    min-width:0;
+  }
+  .hero-heading{align-self:start}
+  .hero-bio,
+  .hero-ctas{grid-column:1 / -1}
 }
 
-.hero-text{display:flex;flex-direction:column;gap:8px}
-
 .hero-name{
-  font-size:clamp(1.75rem,5vw,2.25rem);
+  font-size:clamp(1.5rem,5vw,2.25rem);
   font-weight:500;
   letter-spacing:-.04em;
   line-height:1.1;
@@ -499,25 +530,47 @@ nav{display:flex;align-items:center;gap:2px;flex-shrink:0}
 }
 
 .hero-subtitle{
-  font-size:13px;
-  letter-spacing:.2em;
+  display:flex;
+  flex-wrap:wrap;
+  column-gap:7px;
+  font-size:12px;
+  line-height:1.6;
+  letter-spacing:.04em;
   color:var(--muted-foreground);
   font-family:'JetBrains Mono',monospace;
 }
 
-.hero-founder{
-  font-size:15px;
-  font-weight:500;
-  color:var(--foreground);
+.hero-affiliations{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
 }
-.hero-founder a{
+.hero-affiliation{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 6px;
+  padding:7px 10px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  background:rgba(255,255,255,.025);
+  font-size:12px;
+  line-height:1.4;
+  color:var(--muted-foreground);
+}
+.hero-affiliation a,
+.hero-affiliation strong{
+  color:var(--foreground);
+  font-weight:600;
+}
+.hero-affiliation a{
   text-decoration:underline;
   text-underline-offset:3px;
 }
 
 .hero-bio{
-  font-size:15px;
-  line-height:1.75;
+  font-size:14px;
+  line-height:1.7;
   color:var(--muted-foreground);
 }
 
@@ -923,16 +976,18 @@ kbd{
 .skill-cell{
   display:flex;
   aspect-ratio:1;
+  min-width:0;
+  line-height:1.2;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:8px;
+  gap:6px;
   border-right:1px solid var(--border);
   border-bottom:1px solid var(--border);
-  padding:8px;
+  padding:6px;
   color:rgba(232,232,232,.6);
   transition:color .15s;
-  font-size:13px;font-weight:500;
+  font-size:12px;font-weight:500;
 }
 .skill-cell:hover{color:var(--foreground)}
 
@@ -1129,39 +1184,43 @@ main{flex:1;display:flex;flex-direction:column}
       <section class="section-wrap hero-section">
         <div class="section-inner">
           <div class="hero-body fade-up" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person" itemid="https://gmanondo.me/#person">
-            
-              
+            <div class="hero-top fade-up-sm">
               <div class="hero-avatar-placeholder">
-  <img src="g-m-millat-anondo-website-developer.jpg" itemprop="image" alt="GM Anondo — G.M. Millat, Website Developer from Bangladesh" width="120" height="120" loading="eager" fetchpriority="high">
+                <img src="g-m-millat-anondo-website-developer.jpg" itemprop="image" alt="GM Anondo — G.M. Millat, Website Developer from Bangladesh" width="120" height="120" loading="eager" fetchpriority="high">
               </div>
-            
-            <div class="hero-text">
-              <div class="fade-up-sm">
-                <h1 class="hero-name" itemprop="name">G.M. Millat <span class="hero-also-known" aria-label="also known as GM Anondo">(Anondo)</span></h1>
-                <p class="hero-subtitle" itemprop="jobTitle">Website Developer · Eng. (CSE) · Frontend &amp; UI · Researcher &amp; AI Enthusiast</p>
+              <div class="hero-copy">
+                <div class="hero-heading">
+                  <h1 class="hero-name" itemprop="name">G.M. Millat <span class="hero-also-known" aria-label="also known as GM Anondo">(Anondo)</span></h1>
+                </div>
+                <p class="hero-subtitle" itemprop="jobTitle">
+                  <span>Website Developer</span><span>||</span><span>Eng. (CSE)</span><span>||</span><span>Frontend &amp; UI</span><span>||</span><span>Full-Stack Developer</span><span>||</span><span>Researcher &amp; AI Enthusiast</span>
+                </p>
+                <div class="hero-affiliations fade-up-sm">
+                  <div class="hero-affiliation"><span>Founder of</span><a href="/the-raw-bros">The Raw Bros (TRB)</a></div>
+                  <div class="hero-affiliation"><span>Technology &amp; Development Partner of</span><strong>EYARA D-SOFT</strong></div>
+                </div>
               </div>
-              <p class="hero-founder fade-up-sm">Founder of <a href="/the-raw-bros">The Raw Bros</a></p>
-              <p class="hero-bio fade-up-sm" itemprop="description">
-                I am G.M. Millat (Anondo), the Founder of The Raw Bros, a Website Developer, and a B.Sc graduate in Computer Science &amp; Engineering from the University of Information Technology and Sciences (UITS), Dhaka. I specialize in frontend development and UI design, and build complete web applications with React.js, Next.js, Node.js, and Express — including the Zuberee e-commerce platform, CareerEdge.AI, and IngreChec. Alongside development, I conduct research in artificial intelligence, with published, accepted, and pending work in healthcare prediction and AI-assisted interview preparation.
-              </p>
-              <div class="hero-ctas fade-up-sm">
-                <a href="mailto:gmmillat1100@gmail.com" class="btn btn-primary">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
-                  Hire Me<kbd>E</kbd>
-                </a>
-                <a href="/parents" class="btn-outline btn">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                  Family Status<kbd>P</kbd>
-                </a>
-                <a href="anondo-cv.pdf" target="_blank" rel="noopener" class="btn-outline btn">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                  Curriculum Vitae<kbd>↗</kbd>
-                </a>
-                <a href="/the-raw-bros" class="btn-outline btn">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                  The Raw Bros<kbd>R</kbd>
-                </a>
-              </div>
+            </div>
+            <p class="hero-bio fade-up-sm" itemprop="description">
+              I’m G.M. Millat (Anondo), a technology entrepreneur and AI researcher from Dhaka, Bangladesh, with a B.Sc. in Computer Science and Engineering from the University of Information Technology and Sciences (UITS). My work spans digital product development and applied AI research, with contributions to Zuberee, Tazzy, CareerEdge.AI, and IngreChec. I focus on practical applications of AI in healthcare prediction and interview preparation, with research that is published, accepted, and ongoing.
+            </p>
+            <div class="hero-ctas fade-up-sm">
+              <a href="mailto:gmmillat1100@gmail.com" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+                Hire Me<kbd>E</kbd>
+              </a>
+              <a href="/parents" class="btn-outline btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Family Status<kbd>P</kbd>
+              </a>
+              <a href="anondo-cv.pdf" target="_blank" rel="noopener" class="btn-outline btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                Curriculum Vitae<kbd>↗</kbd>
+              </a>
+              <a href="/the-raw-bros" class="btn-outline btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                The Raw Bros<kbd>R</kbd>
+              </a>
             </div>
           </div>
         </div>
@@ -1728,37 +1787,20 @@ main{flex:1;display:flex;flex-direction:column}
             <p class="sec-desc">A curated mix of frameworks, runtimes, and services that help me craft reliable, performant user experiences across the stack.</p>
           </div>
           <div class="skills-grid fade-up-sm">
-            <div class="skill-cell"><i class="fa-brands fa-react"></i><span>React.js</span></div>
-            <div class="skill-cell"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+            <div class="skill-cell"><i class="fa-brands fa-react"></i><span>React</span></div>
             <div class="skill-cell">
-              <!-- Next.js SVG -->
-              <svg width="32" height="32" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <mask id="m1" maskUnits="userSpaceOnUse">
-    <circle cx="90" cy="90" fill="white" r="90"/> <!-- ← white, not black -->
-  </mask>
-  <g mask="url(#m1)">
-    <circle cx="90" cy="90" fill="#000000" r="90"/>
-    <path d="M149.508 157.52L69.142 54H54V125.97H66.1136V69.3836L139.999 164.845C143.333 162.614 146.509 160.165 149.508 157.52Z" fill="url(#ng1)"/>
-    <rect fill="url(#ng2)" height="72" width="12" x="115" y="54"/>
-  </g>
-  <defs>
-    <linearGradient id="ng1" x1="109" x2="144.5" y1="116.5" y2="160.5" gradientUnits="userSpaceOnUse">
-      <stop stop-color="white"/>
-      <stop offset="1" stop-color="white" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="ng2" x1="121" x2="120.799" y1="54" y2="106.875" gradientUnits="userSpaceOnUse">
-      <stop stop-color="white"/>
-      <stop offset="1" stop-color="white" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-</svg>
-<span>Next.js</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 17V7l10 10V7" stroke="var(--background)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Next.js</span>
             </div>
+            <div class="skill-cell"><i class="fa-brands fa-node-js"></i><span>Node.js</span></div>
+            <div class="skill-cell"><i class="fa-solid fa-code"></i><span>Express</span></div>
+            <div class="skill-cell"><i class="fa-solid fa-database"></i><span>PostgreSQL</span></div>
+            <div class="skill-cell"><i class="fa-solid fa-mobile-screen-button"></i><span>PWA</span></div>
+            <div class="skill-cell"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
             <div class="skill-cell">
               <svg viewBox="0 0 100 100" fill="none"><path d="M0 0H100V100H0V0Z" fill="#017ACB"/><path d="M48.0157 37.0312H52.8126V45.3125H39.8438V82.1562L39.5 82.25C39.0313 82.375 32.8594 82.375 31.5313 82.2344L30.4688 82.1406V45.3125H17.5V37.0312L21.6094 36.9844C23.8594 36.9531 29.6406 36.9531 34.4532 36.9844C39.2657 37.0156 45.3594 37.0312 48.0157 37.0312ZM84.6251 78.25C82.7189 80.2656 80.672 81.3906 77.2657 82.3125C75.7813 82.7187 75.5313 82.7344 72.1876 82.7188C68.8438 82.7031 68.5782 82.7031 66.9532 82.2812C62.7501 81.2031 59.3594 79.0937 57.0469 76.1094C56.3907 75.2656 55.3126 73.5156 55.3126 73.2969C55.3126 73.2344 55.4688 73.0937 55.6719 73C55.8751 72.9062 56.2969 72.6406 56.6407 72.4375C56.9844 72.2344 57.6094 71.8594 58.0313 71.6406C58.4532 71.4219 59.6719 70.7031 60.7345 70.0625C61.797 69.4219 62.7657 68.9062 62.8751 68.9062C62.9845 68.9062 63.1876 69.125 63.3438 69.3906C64.2813 70.9687 66.4688 72.9844 68.0157 73.6719C68.9688 74.0781 71.0782 74.5312 72.0938 74.5312C73.0313 74.5312 74.7501 74.125 75.672 73.7031C76.6563 73.25 77.1564 72.7969 77.7501 71.8906C78.1564 71.25 78.2032 71.0781 78.1876 69.8594C78.1876 68.7344 78.1251 68.4219 77.8126 67.9062C76.9376 66.4687 75.7501 65.7187 70.9376 63.5937C65.9688 61.3906 63.7345 60.0781 61.9219 58.3125C60.5782 57 60.3126 56.6406 59.4688 55C58.3751 52.8906 58.2344 52.2031 58.2188 49.0625C58.2032 46.8594 58.2501 46.1406 58.4844 45.3906C58.8126 44.2656 59.8751 42.0937 60.3594 41.5469C61.3594 40.375 61.7188 40.0156 62.422 39.4375C64.547 37.6875 67.8595 36.5312 71.0313 36.4219C71.3907 36.4219 72.5782 36.4844 73.6876 36.5625C76.8751 36.8281 79.047 37.6094 81.1407 39.2812C82.7189 40.5312 85.1095 43.4688 84.8751 43.8594C84.7189 44.0938 78.4845 48.25 78.0782 48.375C77.8282 48.4531 77.6564 48.3594 77.3126 47.9531C75.1876 45.4062 74.3282 44.8594 72.2657 44.7344C70.797 44.6406 70.0157 44.8125 69.0313 45.4687C68.0001 46.1562 67.5001 47.2031 67.5001 48.6562C67.5157 50.7812 68.3282 51.7812 71.3282 53.2656C73.2657 54.2187 74.922 55 75.047 55C75.2345 55 79.2501 57 80.297 57.625C85.172 60.4844 87.1564 63.4219 87.672 68.4844C88.047 72.2969 86.9689 75.7812 84.6251 78.25Z" fill="white"/></svg>
               <span>TypeScript</span>
             </div>
-            <div class="skill-cell"><i class="fa-brands fa-node-js"></i><span>Node.js</span></div>
             <div class="skill-cell"><i class="fa-brands fa-python"></i><span>Python</span></div>
             <div class="skill-cell"><i class="fa-solid fa-database"></i><span>MongoDB</span></div>
             <div class="skill-cell">
@@ -1770,7 +1812,6 @@ main{flex:1;display:flex;flex-direction:column}
             <div class="skill-cell"><i class="fa-brands fa-firebase" style="font-size:18px"></i><i class="fa-solid fa-fire" style="color:#FFA000"></i><span>Firebase</span></div>
             <div class="skill-cell"><i class="fa-solid fa-cloud"></i><span>Vercel</span></div>
             <div class="skill-cell"><i class="fa-brands fa-cloudflare"></i><span>Cloudflare</span></div>
-            <div class="skill-cell"><i class="fa-solid fa-code"></i><span>Express.js</span></div>
             <div class="skill-cell"><img src="https://img.icons8.com/?size=256&id=40669&format=png" alt="Postman" width="20" height="20"><span>C++</span></div>
             <div class="skill-cell">
               <svg viewBox="0 0 48 46" fill="none"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z"/></svg>
